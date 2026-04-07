@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Haralur’s 4.9⭐ rated coaching where concepts stick and ranks rise."/>
+<meta name="theme-color" content="#060710"/>
+<title>Sambhav Coaching Classes — SAMBAV Coaching Classes in your city</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM%20Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* ─── WEBSITE: Sambhav Coaching Classes | Theme: intellect-blue ─── */
+:root{
+  --bg:#060710;
+  --bg2:#0c0e20;
+  --card:#101828;
+  --line:#1c2848;
+  --tx:#f4f6ff;
+  --tx2:rgba(244,246,255,.75);
+  --muted:rgba(244,246,255,.45);
+  --brand:#818cf8;
+  --brand2:#a78bfa;
+  --accent:#eef2ff;
+  --text-on-brand:#ffffff;
+  --container:min(1160px,calc(100vw - 48px));
+  --r:20px;--rsm:14px;--rxs:8px;
+  --head-font:"DM Sans",ui-serif,serif;
+  --body-font:"DM Sans",ui-sans-serif,sans-serif;
+  --btn-r:10px;
+  --speed:.28s;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--tx);font-family:var(--body-font);overflow-x:hidden;min-height:100vh;font-size:16px}
+::selection{background:rgba(129,140,248,0.3);color:var(--tx)}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--brand);border-radius:3px;opacity:.5}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button,input,textarea{font:inherit;color:inherit}
+
+/* ─── CUSTOM CURSOR (desktop only) ─── */
+#csr{position:fixed;width:12px;height:12px;border-radius:50%;
+  background:var(--brand);pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .2s,width .2s,height .2s;
+  mix-blend-mode:difference}
+#csr2{position:fixed;width:36px;height:36px;border-radius:50%;
+  border:1.5px solid rgba(129,140,248,0.5);pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);opacity:0;
+  transition:left .12s ease,top .12s ease,opacity .2s}
+
+/* ─── PAGE LOADER ─── */
+#pg-load{position:fixed;inset:0;background:var(--bg);z-index:9000;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;
+  transition:opacity .7s}
+.pg-ring{width:56px;height:56px;border-radius:50%;position:relative}
+.pg-ring::before,.pg-ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent}
+.pg-ring::before{border-top-color:var(--brand);animation:ringSpin 1s linear infinite}
+.pg-ring::after{border-right-color:var(--brand2);animation:ringSpin 1.6s linear infinite reverse}
+.pg-name{font-family:var(--head-font);font-size:22px;font-weight:800;
+  font-style:normal;color:var(--brand);letter-spacing:.02em}
+.pg-sub{font-size:11px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+
+/* ─── SCROLL PROGRESS ─── */
+#scroll-bar{position:fixed;top:0;left:0;height:3px;background:var(--brand);z-index:8000;width:0%;
+  box-shadow:0 0 12px rgba(129,140,248,0.6);transition:width .1s}
+
+/* ─── NAVBAR ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;
+  transition:all .35s cubic-bezier(.4,0,.2,1)}
+.nav-inner{width:var(--container);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0;transition:padding .35s}
+nav.scrolled .nav-inner{padding:14px 0}
+nav.scrolled{background:rgba(6,7,16,0.92);backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(129,140,248,0.08);
+  box-shadow:0 4px 30px rgba(0,0,0,.35)}
+.nav-logo{display:flex;align-items:center;gap:14px}
+.nav-logo-mark{width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(129,140,248,0.2),rgba(167,139,250,0.15));
+  border:1px solid rgba(129,140,248,0.3);
+  display:grid;place-items:center;font-family:var(--head-font);
+  font-weight:900;font-size:16px;color:var(--brand);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1)}
+.nav-logo-mark:hover{transform:scale(1.1);box-shadow:0 0 20px rgba(129,140,248,0.35)}
+.nav-logo-name{font-family:var(--head-font);font-size:18px;font-weight:800;
+  font-style:normal;letter-spacing:-.02em}
+.nav-links{display:flex;gap:32px;font-size:14px;font-weight:500;color:var(--tx2)}
+.nav-links a{position:relative;transition:color .25s;padding-bottom:4px}
+.nav-links a:hover{color:var(--tx)}
+.nav-links a::after{content:"";position:absolute;bottom:0;left:0;width:0;height:1.5px;
+  background:var(--brand);border-radius:2px;transition:width .3s cubic-bezier(.4,0,.2,1)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:10px 22px;border-radius:var(--btn-r);
+  background:var(--brand);color:var(--text-on-brand);
+  font-size:13.5px;font-weight:700;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 4px 16px rgba(129,140,248,0.3)}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(129,140,248,0.45);
+  filter:brightness(1.08)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;
+  background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--tx);border-radius:2px;
+  transition:all .3s cubic-bezier(.4,0,.2,1)}
+.mob-nav{display:none;position:fixed;inset:0;z-index:600;
+  background:rgba(6,7,16,0.98);backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.mob-nav.open{display:flex}
+.mob-nav a{font-family:var(--head-font);font-size:28px;font-weight:800;
+  font-style:normal;color:var(--tx2);transition:color .2s}
+.mob-nav a:hover{color:var(--brand)}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;
+  cursor:pointer;font-size:28px;color:var(--muted);transition:color .2s}
+.mob-close:hover{color:var(--tx)}
+
+/* ─── HERO ─── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;
+  padding-bottom:80px;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  animation:heroZoom 25s ease-in-out infinite alternate;transform-origin:center}
+@keyframes heroZoom{0%{transform:scale(1)}100%{transform:scale(1.06)}}
+.hero-overlay{position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(to top,rgba(6,7,16,1) 0%,rgba(6,7,16,0.85) 25%,rgba(6,7,16,0.35) 55%,transparent 80%),
+    linear-gradient(to right,rgba(6,7,16,0.65) 0%,transparent 60%)}
+.hero-content{position:relative;z-index:2;width:var(--container);margin:0 auto;
+  padding-top:120px}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;
+  padding:8px 16px;border-radius:999px;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);
+  font-size:12.5px;font-weight:600;color:var(--tx2);
+  margin-bottom:28px;backdrop-filter:blur(10px);
+  letter-spacing:.05em}
+.hero-kicker-dot{width:8px;height:8px;border-radius:50%;background:var(--brand);
+  box-shadow:0 0 10px var(--brand);animation:kdot 2s ease infinite}
+@keyframes kdot{0%,100%{opacity:.6}50%{opacity:1;box-shadow:0 0 18px var(--brand)}}
+.hero-title{font-family:var(--head-font);
+  font-size:clamp(48px,8vw,100px);
+  font-weight:800;
+  font-style:normal;
+  line-height:.92;
+  letter-spacing:-.04em;
+  margin-bottom:24px;
+  max-width:12ch}
+.hero-title .brand-word{color:var(--brand)}
+.hero-sub{font-size:clamp(16px,2vw,20px);color:var(--tx2);
+  line-height:1.6;max-width:520px;margin-bottom:40px;font-weight:400}
+.hero-acts{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:56px}
+.btn-p{display:inline-flex;align-items:center;gap:10px;
+  padding:16px 32px;border-radius:var(--btn-r);
+  background:var(--brand);color:var(--text-on-brand);
+  font-size:15px;font-weight:700;
+  box-shadow:0 12px 36px rgba(129,140,248,0.4);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);border:none;cursor:pointer}
+.btn-p:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(129,140,248,0.5);
+  filter:brightness(1.06)}
+.btn-s{display:inline-flex;align-items:center;gap:10px;
+  padding:15px 30px;border-radius:var(--btn-r);
+  border:1.5px solid rgba(255,255,255,0.22);
+  background:rgba(255,255,255,0.06);backdrop-filter:blur(10px);
+  color:var(--tx);font-size:15px;font-weight:600;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1)}
+.btn-s:hover{border-color:rgba(129,140,248,0.4);background:rgba(129,140,248,0.08);
+  transform:translateY(-3px)}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hstat{position:relative}
+.hstat::after{content:"";position:absolute;right:-20px;top:50%;transform:translateY(-50%);
+  height:70%;width:1px;background:rgba(255,255,255,0.12)}
+.hstat:last-child::after{display:none}
+.hstat strong{display:block;font-family:var(--head-font);
+  font-size:clamp(24px,3.5vw,36px);font-weight:900;letter-spacing:-.04em;
+  color:var(--brand);line-height:1}
+.hstat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-top:4px;display:block}
+
+/* ─── SECTIONS ─── */
+.section{padding:100px 0}
+.section-alt{background:rgba(12,14,32,0.6);
+  border-top:1px solid rgba(129,140,248,0.06);
+  border-bottom:1px solid rgba(129,140,248,0.06)}
+.container{width:var(--container);margin:0 auto}
+.section-head{text-align:center;margin-bottom:60px}
+.eyebrow{display:inline-block;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.22em;color:var(--brand);
+  margin-bottom:16px;padding:5px 14px;border-radius:999px;
+  background:rgba(129,140,248,0.08);border:1px solid rgba(129,140,248,0.15)}
+.section-head h2{font-family:var(--head-font);
+  font-size:clamp(36px,5vw,58px);font-weight:800;
+  font-style:normal;
+  letter-spacing:-.04em;line-height:.95;color:var(--tx)}
+.section-head p{font-size:17px;color:var(--tx2);max-width:540px;
+  margin:18px auto 0;line-height:1.7}
+.brand-accent{color:var(--brand)}
+
+/* ─── SERVICES ─── */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc-card{padding:32px;border-radius:var(--r);
+  background:rgba(16,24,40,1);
+  border:1px solid rgba(255,255,255,0.07);
+  transition:all .4s cubic-bezier(.4,0,.2,1);
+  position:relative;overflow:hidden;cursor:default}
+.svc-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--brand),transparent);
+  opacity:0;transition:opacity .3s}
+.svc-card:hover{transform:translateY(-6px);
+  border-color:rgba(129,140,248,0.25);
+  box-shadow:0 24px 60px rgba(0,0,0,.4),0 0 0 1px rgba(129,140,248,0.12)}
+.svc-card:hover::before{opacity:.8}
+.svc-emoji{font-size:28px;display:block;margin-bottom:18px;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.svc-card:hover .svc-emoji{transform:scale(1.2) rotate(-5deg)}
+.svc-card h3{font-family:var(--head-font);font-size:19px;font-weight:700;
+  letter-spacing:-.025em;margin-bottom:10px;color:var(--tx)}
+.svc-card p{font-size:14px;color:var(--tx2);line-height:1.65}
+
+/* ─── ABOUT / STORY ─── */
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.about-copy{padding:48px;border-radius:var(--r);background:rgba(16,24,40,1);
+  border:1px solid rgba(255,255,255,0.07);display:flex;flex-direction:column;justify-content:center}
+.about-copy h3{font-family:var(--head-font);
+  font-size:clamp(28px,4vw,42px);font-weight:800;
+  font-style:normal;
+  letter-spacing:-.04em;line-height:1.05;margin-bottom:20px;color:var(--tx)}
+.about-copy p{font-size:15px;color:var(--tx2);line-height:1.78;white-space:pre-line}
+.checkmarks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.check{padding:10px 14px;border-radius:var(--rxs);
+  background:rgba(255,255,255,0.04);border:1px solid rgba(129,140,248,0.1);
+  font-size:13px;font-weight:600;color:var(--tx2);
+  display:flex;align-items:center;gap:8px;
+  transition:all .25s}
+.check:hover{border-color:rgba(129,140,248,0.25);background:rgba(129,140,248,0.05);color:var(--tx)}
+.check::before{content:"✓";color:var(--brand);font-weight:900;font-size:13px;flex-shrink:0}
+.about-visual{border-radius:var(--r);position:relative;overflow:hidden;min-height:420px;
+  background:rgba(16,24,40,1);border:1px solid rgba(255,255,255,0.07)}
+.about-visual-img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;opacity:.55;transition:opacity .5s}
+.about-visual:hover .about-visual-img{opacity:.7}
+.about-visual-overlay{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(6,7,16,0.9) 0%,rgba(6,7,16,0.3) 50%,transparent 100%)}
+.about-rating-badge{position:absolute;bottom:28px;left:28px;right:28px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 22px;border-radius:var(--rsm);
+  background:rgba(6,7,16,0.85);backdrop-filter:blur(14px);
+  border:1px solid rgba(129,140,248,0.2)}
+.arb-score{font-family:var(--head-font);font-size:36px;font-weight:900;
+  letter-spacing:-.06em;color:var(--brand)}
+.arb-right{}
+.arb-stars{color:#eef2ff;font-size:16px;letter-spacing:2px}
+.arb-label{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.05em}
+
+/* ─── TESTIMONIALS ─── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tcard{padding:28px;border-radius:var(--r);
+  background:rgba(16,24,40,1);border:1px solid rgba(255,255,255,0.07);
+  transition:all .35s cubic-bezier(.4,0,.2,1);position:relative}
+.tcard::before{content:'"';position:absolute;top:16px;right:22px;
+  font-family:var(--head-font);font-size:72px;font-style:italic;
+  color:rgba(129,140,248,0.15);line-height:1;pointer-events:none}
+.tcard:hover{transform:translateY(-5px);border-color:rgba(129,140,248,0.2);
+  box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.stars{color:#eef2ff;font-size:16px;letter-spacing:2px;margin-bottom:14px}
+.tcard blockquote{font-size:15px;line-height:1.72;color:var(--tx2);
+  margin-bottom:22px;font-style:italic}
+.tauthor{display:flex;align-items:center;gap:12px}
+.tavatar{width:44px;height:44px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(129,140,248,0.2),rgba(167,139,250,0.15));
+  border:1px solid rgba(129,140,248,0.25);
+  display:grid;place-items:center;font-weight:800;font-size:16px;
+  color:var(--brand);flex-shrink:0}
+.tauthor-info strong{display:block;font-size:14px;font-weight:700;color:var(--tx)}
+.tauthor-info span{font-size:12px;color:var(--muted)}
+
+/* ─── GALLERY ─── */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,240px);gap:12px}
+.gitem{position:relative;overflow:hidden;border-radius:var(--rsm);cursor:pointer;
+  background:rgba(16,24,40,1);transition:all .4s cubic-bezier(.4,0,.2,1)}
+.gitem:first-child{grid-row:span 2}
+.gitem img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.4,0,.2,1);
+  opacity:.8}
+.gitem:hover img{transform:scale(1.1);opacity:1}
+.gitem-overlay{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(6,7,16,0.88) 0%,transparent 50%);
+  transition:opacity .3s}
+.gitem:hover .gitem-overlay{opacity:.5}
+.gitem-label{position:absolute;bottom:16px;left:18px;right:18px;z-index:1}
+.gitem-label strong{font-family:var(--head-font);font-size:16px;font-weight:700;
+  color:var(--tx);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.gitem-hover{position:absolute;inset:0;z-index:2;
+  background:rgba(129,140,248,0.12);opacity:0;transition:opacity .35s;
+  display:grid;place-items:center}
+.gitem:hover .gitem-hover{opacity:1}
+
+/* ─── FAQ ─── */
+.faq-list{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq-item{border-radius:var(--rsm);background:rgba(16,24,40,1);
+  border:1px solid rgba(255,255,255,0.07);overflow:hidden;
+  transition:border-color .25s}
+.faq-item.open{border-color:rgba(129,140,248,0.2)}
+.faq-q{width:100%;text-align:left;padding:18px 22px;background:none;border:none;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  font-size:15px;font-weight:600;color:var(--tx);transition:background .2s}
+.faq-q:hover{background:rgba(255,255,255,0.03)}
+.faq-icon{color:var(--brand);font-size:20px;transition:transform .3s;flex-shrink:0;line-height:1}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+.faq-body-inner{padding:0 22px;color:var(--tx2);line-height:1.72;font-size:14.5px}
+.faq-item.open .faq-body{max-height:200px}
+.faq-item.open .faq-body-inner{padding:0 22px 18px}
+
+/* ─── CONTACT ─── */
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px}
+.contact-info{padding:36px;border-radius:var(--r);background:rgba(16,24,40,1);
+  border:1px solid rgba(255,255,255,0.07);display:flex;flex-direction:column;gap:0}
+.contact-info h3{font-family:var(--head-font);font-size:28px;font-weight:800;
+  font-style:normal;letter-spacing:-.03em;margin-bottom:24px;color:var(--tx)}
+.cinfo-row{padding:14px 16px;border-radius:var(--rxs);
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);
+  margin-bottom:10px}
+.cinfo-row strong{display:block;font-size:10.5px;text-transform:uppercase;
+  letter-spacing:.14em;color:var(--brand);margin-bottom:5px}
+.cinfo-row span,.cinfo-row a{color:var(--tx2);font-size:14px;line-height:1.5}
+.cinfo-row a:hover{color:var(--tx)}
+.wa-btn{display:flex;align-items:center;gap:10px;margin-top:16px;
+  padding:14px 18px;border-radius:var(--rsm);
+  background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.25);
+  color:#4ade80;font-weight:700;font-size:14px;
+  transition:all .25s;cursor:pointer}
+.wa-btn:hover{background:rgba(37,211,102,.18);border-color:rgba(37,211,102,.4);
+  transform:translateY(-2px)}
+.contact-form{padding:36px;border-radius:var(--r);background:rgba(16,24,40,1);
+  border:1px solid rgba(255,255,255,0.07)}
+.contact-form h3{font-family:var(--head-font);font-size:22px;font-weight:700;
+  letter-spacing:-.02em;margin-bottom:22px;color:var(--tx)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.fi{width:100%;padding:13px 16px;border-radius:var(--rxs);
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(6,7,16,0.7);color:var(--tx);
+  outline:none;font-size:14px;
+  transition:border-color .2s,box-shadow .2s}
+.fi:hover{border-color:rgba(255,255,255,0.2)}
+.fi:focus{border-color:rgba(129,140,248,0.5);box-shadow:0 0 0 3px rgba(129,140,248,0.1)}
+.fi::placeholder{color:rgba(255,255,255,0.25)}
+textarea.fi{min-height:130px;resize:vertical;margin-bottom:12px}
+.btn-submit{width:100%;padding:15px;border-radius:var(--btn-r);border:none;cursor:pointer;
+  background:var(--brand);color:var(--text-on-brand);
+  font-family:var(--head-font);font-size:16px;font-weight:700;font-style:normal;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 6px 20px rgba(129,140,248,0.3)}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(129,140,248,0.45);
+  filter:brightness(1.05)}
+
+/* ─── FOOTER ─── */
+footer{padding:56px 0 32px;position:relative}
+footer::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:var(--container);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(129,140,248,0.2),rgba(167,139,250,0.15),transparent)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-brand{font-family:var(--head-font);font-size:22px;font-weight:800;
+  font-style:normal;color:var(--tx);margin-bottom:10px}
+.footer-sub{font-size:14px;color:var(--muted);line-height:1.6;max-width:300px;margin-bottom:20px}
+.footer-col h4{font-size:11px;text-transform:uppercase;letter-spacing:.2em;
+  color:var(--brand);margin-bottom:16px;font-weight:700}
+.footer-col a{display:block;margin-bottom:10px;font-size:14px;color:var(--muted);
+  transition:all .2s}
+.footer-col a:hover{color:var(--tx);padding-left:6px}
+.footer-social{display:flex;gap:10px;margin-top:4px}
+.social-link{width:38px;height:38px;border-radius:12px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+  display:grid;place-items:center;color:var(--muted);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1)}
+.social-link:hover{background:rgba(129,140,248,0.12);border-color:rgba(129,140,248,0.3);
+  color:var(--brand);transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(129,140,248,0.2)}
+.footer-bottom{text-align:center;font-size:12px;color:var(--muted);
+  padding-top:28px;border-top:1px solid rgba(255,255,255,0.06)}
+
+/* ─── WA FLOAT ─── */
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:400;
+  width:58px;height:58px;border-radius:50%;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  display:grid;place-items:center;color:#fff;
+  box-shadow:0 8px 28px rgba(37,211,102,.4);
+  transition:all .35s cubic-bezier(.34,1.56,.64,1)}
+.wa-float::after{content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:1.5px solid rgba(37,211,102,.25);
+  animation:waRipple 2.2s ease infinite}
+@keyframes waRipple{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.18);opacity:0}}
+.wa-float:hover{transform:scale(1.12);
+  box-shadow:0 14px 36px rgba(37,211,102,.55)}
+.wa-float svg{width:28px;height:28px}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(32px);
+  transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}
+.delay-4{transition-delay:.4s}.delay-5{transition-delay:.5s}.delay-6{transition-delay:.6s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1000px){
+  .about-layout,.contact-grid{grid-template-columns:1fr}
+  .services-grid,.testi-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gitem:first-child{grid-row:span 1}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .services-grid,.testi-grid,.gallery-grid,.checkmarks,.form-row{grid-template-columns:1fr}
+  .hero-title{font-size:clamp(40px,11vw,64px)}
+  .btn-p,.btn-s{padding:14px 24px;font-size:14px}
+  .section{padding:72px 0}
+  #csr,#csr2{display:none}
+}
+.hero-split-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:end}
+.hero-side-card{padding:30px;border-radius:var(--r);background:rgba(6,7,16,0.72);backdrop-filter:blur(16px);border:1px solid rgba(129,140,248,0.18);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.hero-side-badge{display:inline-block;padding:8px 14px;border-radius:999px;background:rgba(129,140,248,0.1);border:1px solid rgba(129,140,248,0.18);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:14px}
+.hero-side-title{font-family:var(--head-font);font-size:clamp(28px,4vw,44px);font-weight:800;font-style:normal;line-height:1.02;letter-spacing:-.04em;margin-bottom:12px}
+.hero-side-copy{font-size:15px;line-height:1.72;color:var(--tx2);margin-bottom:22px}
+.hero-side-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-side-stats div{padding:14px;border-radius:var(--rxs);background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08)}
+.hero-side-stats strong{display:block;color:var(--brand);font-size:24px;letter-spacing:-.04em;font-family:var(--head-font);font-weight:900}
+.hero-side-stats span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.hero-editorial{align-items:center;padding-bottom:0;text-align:center}
+.hero-editorial .hero-content{display:flex;justify-content:center}
+.editorial-shell{max-width:920px}
+.hero-editorial .hero-title,.hero-editorial .hero-sub{max-width:none}
+.hero-editorial .hero-stats{justify-content:center}
+.services-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+.gallery-grid.uniform{grid-template-rows:repeat(2,280px)}
+.gallery-grid.uniform .gitem:first-child{grid-row:span 1}
+body.shape-orb::before,body.shape-orb::after,body.shape-beam::before,body.shape-grid::before,body.shape-wave::before{content:"";position:fixed;pointer-events:none;z-index:0}
+body.shape-orb::before{width:420px;height:420px;border-radius:50%;background:rgba(129,140,248,0.12);filter:blur(60px);top:-120px;right:-120px}
+body.shape-orb::after{width:360px;height:360px;border-radius:50%;background:rgba(167,139,250,0.1);filter:blur(70px);bottom:-140px;left:-100px}
+body.shape-beam::before{inset:0;background:linear-gradient(120deg,transparent 20%,rgba(129,140,248,0.07) 45%,transparent 70%)}
+body.shape-grid::before{inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:32px 32px;opacity:.35}
+body.shape-wave::before{inset:auto -10% -120px -10%;height:280px;background:radial-gradient(70% 120% at 50% 100%,rgba(129,140,248,0.14),transparent 60%)}
+@media(max-width:1000px){
+  .hero-split-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="shape-orb">
+<div id="csr"></div><div id="csr2"></div>
+<div id="scroll-bar"></div>
+
+<!-- PAGE LOADER -->
+<div id="pg-load">
+  <div class="pg-ring"></div>
+  <div class="pg-name">Sambhav Coaching Classes</div>
+  <div class="pg-sub">your city · SAMBAV Coaching Classes</div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-mark">S</div>
+      <span class="nav-logo-name">Sambhav Coaching Classes</span>
+    </div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">Our Story</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="tel:9741344668">Book Your Seat</a>
+    <button class="hamburger" id="hmb" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mob-nav">
+  <button class="mob-close" onclick="document.getElementById('mob-nav').classList.remove('open')">✕</button>
+  <a href="#services" onclick="this.closest('.mob-nav').classList.remove('open')">Services</a>
+  <a href="#about" onclick="this.closest('.mob-nav').classList.remove('open')">Our Story</a>
+  <a href="#reviews" onclick="this.closest('.mob-nav').classList.remove('open')">Reviews</a>
+  <a href="#contact" onclick="this.closest('.mob-nav').classList.remove('open')">Book Your Seat</a>
+</div>
+
+<!-- HERO -->
+
+<header class="hero hero-split">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&q=85" alt="Sambhav Coaching Classes" loading="eager" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <div class="hero-overlay"></div>
+  <div class="hero-content container">
+    <div class="hero-split-grid">
+      <div class="reveal">
+        <div class="hero-kicker"><span class="hero-kicker-dot"></span>169 verified reviews · 4.9/5 Google</div>
+        <h1 class="hero-title">Sambhav Coaching Classes</h1>
+        <p class="hero-sub">Haralur’s 4.9⭐ rated coaching where concepts stick and ranks rise.</p>
+        <div class="hero-acts">
+          <a class="btn-p" href="tel:9741344668">Book Your Seat →</a>
+          <a class="btn-s" href="#about">Ask Syllabus</a>
+        </div>
+      </div>
+      <div class="hero-side-card reveal delay-2">
+        <div class="hero-side-badge">SAMBAV Coaching Classes · your city</div>
+        <div class="hero-side-title">Quality Learning Over Quantity, Always</div>
+        <div class="hero-side-copy">One teacher, maximum 12 students per batch—no packed halls, no lost voices.</div>
+        <div class="hero-side-stats">
+          <div><strong>4.9/5</strong><span>Google Rating</span></div><div><strong>169+</strong><span>Verified Reviews</span></div><div><strong>6+</strong><span>Years Active</span></div><div><strong>500+</strong><span>Happy Clients</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">What We Offer</p>
+      <h2>Built Around <span class="brand-accent">Your Needs</span></h2>
+      <p>One teacher, maximum 12 students per batch—no packed halls, no lost voices.</p>
+    </div>
+    <div class="services-grid ">
+      
+      <div class="svc-card reveal delay-1">
+        <span class="svc-emoji">🧠</span>
+        <h3>Core Concept Classes</h3>
+        <p>Math &amp; Science broken till it clicks</p>
+      </div>
+      <div class="svc-card reveal delay-2">
+        <span class="svc-emoji">📝</span>
+        <h3>Board Exam Crash Course</h3>
+        <p>80-hour finish line for 10th &amp; 12th</p>
+      </div>
+      <div class="svc-card reveal delay-3">
+        <span class="svc-emoji">📚</span>
+        <h3>Kannada &amp; English Tuition</h3>
+        <p>Grammar to essays, marks jump fast</p>
+      </div>
+      <div class="svc-card reveal delay-1">
+        <span class="svc-emoji">❓</span>
+        <h3>Weekly Doubt Circles</h3>
+        <p>Saturday open floor till 7 pm</p>
+      </div>
+      <div class="svc-card reveal delay-2">
+        <span class="svc-emoji">⏱️</span>
+        <h3>Mock Test Series</h3>
+        <p>Previous 10-year papers timed</p>
+      </div>
+      <div class="svc-card reveal delay-3">
+        <span class="svc-emoji">👨‍👩‍👧</span>
+        <h3>Parent Meet Every Month</h3>
+        <p>Progress card, next steps shared</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section section-alt" id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-copy reveal">
+        <p class="eyebrow">Why It Feels Different</p>
+        <h3>Where Concepts Click</h3>
+        <p>Sambhav started in a small Haralur flat six years ago when founder Meghana left her engineering job—she couldn’t stand watching kids mug formulas without grasping why. Today the centre still caps batches at twelve, insists on handwritten concept maps, and keeps the back gate of Tower 9 open till 8 pm so working parents can pick up kids without Bangalore traffic guilt.</p>
+        <div class="checkmarks">
+          <div class="check">169 verified Google reviews</div><div class="check">12 student max per batch</div><div class="check">Monthly parent meet</div><div class="check">80-hour board crash course</div>
+        </div>
+        <div style="margin-top:28px">
+          <a class="btn-p" href="tel:9741344668" style="font-size:14px;padding:13px 26px">Book Your Seat →</a>
+        </div>
+      </div>
+      <div class="about-visual reveal delay-2">
+        <img class="about-visual-img" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&q=85" alt="Sambhav Coaching Classes" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+        <div class="about-visual-overlay"></div>
+        <div class="about-rating-badge">
+          <div class="arb-score">4.9</div>
+          <div class="arb-right">
+            <div class="arb-stars">★★★★★</div>
+            <div class="arb-label">169+ Google Reviews</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">What People Say</p>
+      <h2>Real Words from <span class="brand-accent">Real People</span></h2>
+    </div>
+    <div class="testi-grid">
+      
+      <div class="tcard reveal delay-1">
+        <div class="stars">★★★★★</div>
+        <blockquote>Meghana mam makes us draw theorem, not just read it. My math jumped from 68 to 92.</blockquote>
+        <div class="tauthor">
+          <div class="tavatar">AK</div>
+          <div class="tauthor-info">
+            <strong>Arjun K.</strong>
+            <span>10th ICSE 2023</span>
+          </div>
+        </div>
+      </div>
+      <div class="tcard reveal delay-2">
+        <div class="stars">★★★★★</div>
+        <blockquote>Saturday doubt circle saved my chemistry. One silly doubt, she clears without laughing.</blockquote>
+        <div class="tauthor">
+          <div class="tavatar">AR</div>
+          <div class="tauthor-info">
+            <strong>Anusha Reddy</strong>
+            <span>2nd PUC 2022</span>
+          </div>
+        </div>
+      </div>
+      <div class="tcard reveal delay-3">
+        <div class="stars">★★★★★</div>
+        <blockquote>No packed rooms like other institutes. Personal attention shows in my son’s 94%.</blockquote>
+        <div class="tauthor">
+          <div class="tavatar">RS</div>
+          <div class="tauthor-info">
+            <strong>Ravi Shankar</strong>
+            <span>Parent since 2021</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Gallery</p>
+      <h2>See It for <span class="brand-accent">Yourself</span></h2>
+    </div>
+    <div class="gallery-grid  reveal">
+      
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=85" alt="Concept Wall" loading="lazy" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+        <div class="gitem-overlay"></div>
+        <div class="gitem-hover">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <div class="gitem-label"><strong>Concept Wall</strong></div>
+      </div>
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=85" alt="Doubt Circle" loading="lazy" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+        <div class="gitem-overlay"></div>
+        <div class="gitem-hover">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <div class="gitem-label"><strong>Doubt Circle</strong></div>
+      </div>
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&q=85" alt="Mini Lab" loading="lazy" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+        <div class="gitem-overlay"></div>
+        <div class="gitem-hover">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <div class="gitem-label"><strong>Mini Lab</strong></div>
+      </div>
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=800&q=85" alt="Parent Meet" loading="lazy" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+        <div class="gitem-overlay"></div>
+        <div class="gitem-hover">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <div class="gitem-label"><strong>Parent Meet</strong></div>
+      </div>
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=85" alt="Board Wall" loading="lazy" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+        <div class="gitem-overlay"></div>
+        <div class="gitem-hover">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <div class="gitem-label"><strong>Board Wall</strong></div>
+      </div>
+      <div class="gitem">
+        <img src="https://images.unsplash.com/photo-1497366754888-5a456ef2ebc9?w=800&q=85" alt="Late Exit Gate" loading="lazy" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+        <div class="gitem-overlay"></div>
+        <div class="gitem-hover">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <div class="gitem-label"><strong>Late Exit Gate</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Common Questions</p>
+      <h2>Everything You <span class="brand-accent">Need to Know</span></h2>
+    </div>
+    <div class="faq-list reveal">
+      
+      <div class="faq-item" id="faq0">
+        <button class="faq-q" onclick="toggleFaq(0)">
+          <span>What syllabus do you cover?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-inner">State, CBSE, ICSE for 8-12th. We map each board’s blueprint.</div>
+        </div>
+      </div>
+      <div class="faq-item" id="faq1">
+        <button class="faq-q" onclick="toggleFaq(1)">
+          <span>Can my kid join mid-year?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-inner">Yes, we run bridge worksheets to catch up within a month.</div>
+        </div>
+      </div>
+      <div class="faq-item" id="faq2">
+        <button class="faq-q" onclick="toggleFaq(2)">
+          <span>Do you offer weekend only batches?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-inner">Saturday 4-7 pm and Sunday 9-12 pm batches are open.</div>
+        </div>
+      </div>
+      <div class="faq-item" id="faq3">
+        <button class="faq-q" onclick="toggleFaq(3)">
+          <span>Is transport safe for late classes?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-inner">Tower 9 security escorts till main road; cabs easy to book.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Get in Touch</p>
+      <h2>Let's <span class="brand-accent">Talk</span></h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <h3>Book Your Seat Today</h3>
+        <div class="cinfo-row"><strong>Address</strong><span>Tower 9, Shriram Chirping Woods 12th main, 2nd Ave, Haralur, Karnataka 560102</span></div>
+        <div class="cinfo-row"><strong>Phone</strong><a href="tel:9741344668">9741344668</a></div>
+        <div class="cinfo-row"><strong>Hours</strong><span>Closed · Opens 3:30 pm</span></div>
+        <div class="cinfo-row"><strong>Rating</strong><span>4.9/5 · 169+ verified reviews</span></div>
+        <a class="wa-btn" href="https://wa.me/919741344668" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+      <div class="contact-form">
+        <h3>Send a Message</h3>
+        <form onsubmit="event.preventDefault();this.innerHTML='<p style=\'color:var(--brand);font-weight:600;text-align:center;padding:24px\'>✓ Message sent! We\'ll get back to you soon.</p>'">
+          <div class="form-row">
+            <input class="fi" type="text" placeholder="Your Name" required/>
+            <input class="fi" type="tel" placeholder="Phone Number" required/>
+          </div>
+          <input class="fi" type="email" placeholder="Email (optional)" style="margin-bottom:12px"/>
+          <textarea class="fi" placeholder="What can we help you with?"></textarea>
+          <button class="btn-submit" type="submit">Book Your Seat →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Sambhav Coaching Classes</div>
+        <div class="footer-sub">Haralur’s 4.9⭐ rated coaching where concepts stick and ranks rise.</div>
+        <div class="footer-social">
+          <a class="social-link" href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="social-link" href="#" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 2h-3a5 5 0 0 0-5 5v3H6v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="social-link" href="https://wa.me/919741344668" aria-label="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="#services">Services</a>
+        <a href="#about">Our Story</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:9741344668">9741344668</a>
+        <a href="https://wa.me/919741344668">WhatsApp</a>
+        <span style="font-size:13px;color:var(--muted);line-height:1.6">Tower 9, Shriram Chirping Woods 12th main, 2nd Ave, Haralur, Karnataka 560102</span>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Sambhav Coaching Classes · your city</div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/919741344668" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+(function(){
+  function hideLoader(){
+    try{
+      const loader=document.getElementById('pg-load');
+      if(!loader) return;
+      loader.style.opacity='0';
+      loader.style.pointerEvents='none';
+      document.body && document.body.setAttribute('data-ready','1');
+      setTimeout(()=>loader.remove(),700);
+    }catch(e){}
+  }
+  document.addEventListener('DOMContentLoaded',()=>setTimeout(hideLoader,1200),{once:true});
+  window.addEventListener('load',()=>setTimeout(hideLoader,80),{once:true});
+  setTimeout(hideLoader,2600);
+  window.__wfHideLoader=hideLoader;
+})();
+</script>
+
+<script>
+(function(){
+  /* ─ LOADER ─ */
+  const hideLoader=window.__wfHideLoader || function(){};
+  hideLoader();
+
+  /* ─ SCROLL PROGRESS ─ */
+  const sbar=document.getElementById('scroll-bar');
+  const nav=document.getElementById('main-nav');
+  window.addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    const denom=Math.max(1,(h.scrollHeight-h.clientHeight));
+    const pct=Math.max(0,Math.min(100,(window.scrollY/denom)*100));
+    if(sbar) sbar.style.width=pct+'%';
+    if(nav) nav.classList.toggle('scrolled',window.scrollY>60);
+  },{passive:true});
+
+  /* ─ CURSOR ─ */
+  if(window.innerWidth>900){
+    const c=document.getElementById('csr'),c2=document.getElementById('csr2');
+    let cx=0,cy=0; c.style.opacity=1; c2.style.opacity=1;
+    document.addEventListener('mousemove',e=>{
+      c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';cx=e.clientX;cy=e.clientY;
+    });
+    setInterval(()=>{c2.style.left=cx+'px';c2.style.top=cy+'px';},55);
+    document.querySelectorAll('a,button,.svc-card,.tcard').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{c.style.width='20px';c.style.height='20px';});
+      el.addEventListener('mouseleave',()=>{c.style.width='12px';c.style.height='12px';});
+    });
+  }
+
+  /* ─ HAMBURGER ─ */
+  const hmb=document.getElementById('hmb');
+  const mobNav=document.getElementById('mob-nav');
+  if(hmb&&mobNav){
+    hmb.addEventListener('click',()=>{ mobNav.classList.toggle('open'); });
+  }
+
+  /* ─ REVEAL ON SCROLL ─ */
+  if('IntersectionObserver' in window){
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  }else{
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+  }
+
+  /* ─ COUNTER ANIMATION ─ */
+  function animCount(el){
+    const raw=el.dataset.val;const suf=el.dataset.suf||'';
+    const num=parseFloat(raw);
+    if(isNaN(num)){el.textContent=raw+suf;return;}
+    const isDecimal=raw.includes('.');
+    const dur=1600;const start=performance.now();
+    const tick=now=>{
+      const p=Math.min((now-start)/dur,1);
+      const e=1-Math.pow(1-p,3);
+      const v=isDecimal?(Math.round(e*num*10)/10).toFixed(1):Math.floor(e*num);
+      el.textContent=v+suf;
+      if(p<1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  document.querySelectorAll('.hstat strong').forEach(el=>{
+    const txt=el.textContent;
+    const num=parseFloat(txt);
+    if(isNaN(num)){return;}
+    const suf=txt.replace(/^[d.]+/,'');
+    el.dataset.val=String(num);el.dataset.suf=suf;el.textContent='0'+suf;
+    const cObs=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{if(en.isIntersecting){animCount(el);cObs.unobserve(el);}});
+    },{threshold:.5});
+    cObs.observe(el);
+  });
+
+  /* ─ FAQ ─ */
+  window.toggleFaq=function(i){
+    const item=document.getElementById('faq'+i);
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f=>f.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  };
+
+  /* ─ SERVICE CARD 3D HOVER ─ */
+  document.querySelectorAll('.svc-card').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      const x=((e.clientX-r.left)/Math.max(r.width,1)-.5)*16;
+      const y=((e.clientY-r.top)/Math.max(r.height,1)-.5)*16;
+      if(Number.isFinite(x)&&Number.isFinite(y)) card.style.transform='perspective(700px) rotateY('+x+'deg) rotateX('+(-y)+'deg) translateY(-6px)';
+    });
+    card.addEventListener('mouseleave',()=>{card.style.transform='';});
+  });
+
+  /* ─ BUTTON MAGNETIC ─ */
+  if(window.innerWidth>900){
+    document.querySelectorAll('.btn-p,.btn-s,.nav-cta,.btn-submit').forEach(btn=>{
+      btn.addEventListener('mousemove',e=>{
+        const r=btn.getBoundingClientRect();
+        const mx=(e.clientX-r.left-r.width/2)*.18;
+        const my=(e.clientY-r.top-r.height/2)*.18;
+        btn.style.transform='translate('+mx+'px,'+my+'px)';
+      });
+      btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+    });
+  }
+
+  /* ─ HERO PARALLAX ─ */
+  const heroImg=document.querySelector('.hero-img');
+  if(heroImg){
+    window.addEventListener('scroll',()=>{
+      if(window.scrollY<window.innerHeight*1.2){
+        const y=window.scrollY*.2;
+        if(Number.isFinite(y)) heroImg.style.transform='translateY('+y+'px) scale(1.06)';
+      }
+    },{passive:true});
+  }
+
+})();
+</script>
+</body>
+</html>
